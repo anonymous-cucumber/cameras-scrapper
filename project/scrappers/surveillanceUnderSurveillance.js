@@ -41,7 +41,15 @@ function fetchCamerasInZone({coords, searchsSize: {vertical, horizontal}}, depth
             return request(
                 getUrl(lat1, lon1, lat2, lon2)
             )
-            .then(str => JSON.parse(replaceAll(str,"\n","\\n")))
+            .then(str => {
+                const jsonString = [
+                    ["\n","\\n"],
+                    ["\t", "\\t"],
+                    ["\\o", "o"]
+                ].reduce((str,[replace,by]) => replaceAll(str,replace,by), str)
+                
+                return JSON.parse(jsonString)
+            })
             .catch(e => {
                 if (!(e instanceof RequestTimeout)) throw e;
 
