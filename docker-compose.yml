@@ -19,7 +19,7 @@ services:
       - exterior
 
   mongodb:
-    image: mongo:9.0.8
+    image: mongo:9.0.9
     volumes:
       - ./mongodb/mongod.conf:/etc/mongod.conf
       - ./mongodb/data/db/:/data/db/
